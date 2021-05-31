@@ -5,6 +5,7 @@ This SAWI project (the "tool") can be used to extract static analysis warning fe
 2. Parse Commit Data: Parse and load into database the git logs of target project
 3. Feature Extraction: Obtain SA warning feature values for target project
 4. Feature Selection: Perform feature selection using greedy backward elimination algorithm
+5. Feature Evaluation: Evaluate performance of ML model trained on selected features
 
 ### 1. Preparation
 * Perform `git clone` of target project.
@@ -47,7 +48,19 @@ javac -d classes -cp "src;lib/*" src/com/warningClassification/FeatureRefinement
 java -cp "classes;lib/*" com.warningClassification.FeatureRefinement > log/output-refine.txt
 ```
 
-### 4. Feature Selection (not figured out yet)
+### 4. Feature Selection
+* Perform feature selection using greedy backward elimination algorithm, to produce `featureRank.csv`
+```
+javac -d classes -cp "src;lib/*" src/com/warningClassification/FeatureSelection.java
+java -cp "classes;lib/*" com.warningClassification.FeatureSelection > log/output-selection.txt
+```
+
+### 5. Feature Evaluation
+* Extract values for selected features into `newTotalFeatures.csv`, then evaluate performance of ML model trained on selected features
+```
+javac -d classes -cp "src;lib/*" src/com/warningClassification/FeatureEvaluation.java
+java -cp "classes;lib/*" com.warningClassification.FeatureEvaluation > log/output-evaluation.txt
+```
 
 ### 99. Extra Commands not needed --
 * Obtain values for earliest commit time and maximum revision number.
