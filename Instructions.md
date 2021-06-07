@@ -26,8 +26,16 @@ TZ=UTC git rev-list HEAD --count --no-renames --no-merges
 * Set appropriate values for variables in `data/config.yml`.
 * Build the project (or otherwise compile `*.java` source files that you wish to analyze into `*.class` class files).
 * Run SpotBugs on the root directory of the target project to generate an XML bug report, saving it as `spotbugs.xml`.
-* Ensure the `data/` directory has these 4 files: `log.txt`, `logCode.txt`, `spotbugs.xml`, and `config.yml`.
+* Ensure the `data/` directory has these 4 files: `config.yml`, `log.txt`, `logCode.txt`, and `spotbugs.xml`.
 * Set up the SQL database using the `resources/create.sql` file.
+
+### 2 & 3. Pipeline: Parse Commit Data + Feature Extraction
+* Simply execute `pipeline.bat` (for Windows), to obtain the tool's output in the `data/tool-output/` directory
+```
+pipeline.bat
+```
+
+# Supplementary Commands
 
 ### 2. Parse Commit Data
 * Compile and run the LogParser program to parse the commit data of the target project and load into SQL database.
@@ -62,7 +70,7 @@ javac -d classes -cp "src;lib/*" src/com/warningClassification/FeatureEvaluation
 java -cp "classes;lib/*" com.warningClassification.FeatureEvaluation > log/output-evaluation.txt
 ```
 
-### 99. Extra Commands not needed --
+### 99. Extra
 * Obtain values for earliest commit time and maximum revision number.
 ```
 TZ=UTC git log --date=iso-local --reverse --no-renames --no-merges
